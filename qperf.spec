@@ -2,7 +2,7 @@ Summary:	Measure socket and RDMA performance
 Summary(pl.UTF-8):	Pomiar wydajności gniazd i RDMA
 Name:		qperf
 Version:	0.4.9
-Release:	1
+Release:	2
 License:	BSD or GPL v2
 Group:		Networking/Utilities
 Source0:	http://www.openfabrics.org/downloads/qperf/%{name}-%{version}.tar.gz
