@@ -1,13 +1,15 @@
 Summary:	Measure socket and RDMA performance
 Summary(pl.UTF-8):	Pomiar wydajności gniazd i RDMA
 Name:		qperf
-Version:	0.4.9
-Release:	2
+Version:	0.4.11
+Release:	1
 License:	BSD or GPL v2
 Group:		Networking/Utilities
-Source0:	http://www.openfabrics.org/downloads/qperf/%{name}-%{version}.tar.gz
-# Source0-md5:	a9eea1953ee5379e57ae5fd7b09fecf2
-URL:		http://www.openfabrics.org/
+Source0:	https://github.com/linux-rdma/qperf/archive/v%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	8ef6f0c0124a4eee447f39479c62a992
+URL:		https://github.com/linux-rdma/qperf
+BuildRequires:	autoconf
+BuildRequires:	automake
 BuildRequires:	libibverbs-devel
 BuildRequires:	librdmacm-devel
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -22,6 +24,10 @@ Pomiar wydajności gniazd i RDMA.
 %setup -q
 
 %build
+touch NEWS ChangeLog
+%{__aclocal}
+%{__automake} --foreign --add-missing --copy
+%{__autoconf}
 %configure
 
 %{__make}
@@ -38,7 +44,7 @@ Pomiar wydajności gniazd i RDMA.
 rm -rf $RPM_BUILD_ROOT
 
 %{__make} install \
-	DESTDIR=$RPM_BUILD_ROOT 
+	DESTDIR=$RPM_BUILD_ROOT
 
 %clean
 rm -rf $RPM_BUILD_ROOT
